@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GEST-UVCI | Gestion des Enseignants</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e1e3e4",
+                        "on-primary-fixed": "#001b3c",
+                        "background": "#f8f9fa",
+                        "error-container": "#ffdad6",
+                        "primary": "#003e7a",
+                        "surface-container-high": "#e7e8e9",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#e1e3e4",
+                        "primary-container": "#0055a4",
+                        "secondary": "#904d00",
+                        "secondary-fixed-dim": "#ffb77d",
+                        "inverse-primary": "#a8c8ff",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-dim": "#d9dadb",
+                        "on-tertiary-container": "#8ed3ff",
+                        "on-surface-variant": "#424751",
+                        "on-error": "#ffffff",
+                        "on-surface": "#191c1d",
+                        "error": "#ba1a1a",
+                        "surface-container": "#edeeef",
+                        "on-primary-container": "#afccff",
+                        "surface": "#f8f9fa",
+                        "tertiary-fixed": "#c6e7ff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#004c6b",
+                        "outline-variant": "#c2c6d3",
+                        "inverse-surface": "#2e3132",
+                        "tertiary": "#00435f",
+                        "on-primary-fixed-variant": "#004689",
+                        "on-background": "#191c1d",
+                        "on-tertiary-fixed": "#001e2d",
+                        "surface-tint": "#175ead",
+                        "surface-container-low": "#f3f4f5",
+                        "primary-fixed-dim": "#a8c8ff",
+                        "on-secondary-fixed-variant": "#6e3900",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "secondary-fixed": "#ffdcc3",
+                        "tertiary-container": "#005c80",
+                        "primary-fixed": "#d5e3ff",
+                        "outline": "#727783",
+                        "tertiary-fixed-dim": "#82cfff",
+                        "on-secondary-fixed": "#2f1500",
+                        "secondary-container": "#fd8b00",
+                        "on-secondary-container": "#603100"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+        .glass-header {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .mobile-open { display: flex !important; z-index: 60 !important; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-sm dark:shadow-none h-16 flex items-center justify-between px-6">
+<div class="flex items-center gap-4">
+<button id="mobile-menu-btn" class="md:hidden p-2 hover:bg-slate-50 transition-colors duration-200 active:scale-95">
+<span class="material-symbols-outlined text-[#003e7a]">menu</span>
+</button>
+<span class="text-[#003e7a] dark:text-blue-400 font-['Manrope'] font-bold text-lg tracking-tight uppercase">GEST-UVCI</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-50 transition-colors duration-200 active:scale-95">
+<span class="material-symbols-outlined text-slate-500">notifications</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant/20">
+<img class="w-full h-full object-cover" data-alt="Professional avatar of an academic administrator in a clean minimalist style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjy5QTm_zWpikw4sYE-jkM3iLkKVemEvMG-jFI6isIeN1fQTwmVntyffiRd_NM2_P77k3SXsyQpSduanC6GqgosCj8b7OuOw4ZYsAoqu5HGqrEJjP-uXo_mFIf8TEW4t_y1sl3XavOH37xpwCzEYHwWWoIzyzPn-mn0Wxq83MYpN_zqPVsTo9y1zp0gCn5QroxKTd9qy7dM4_pkx_9gBTqmOSu7HlBf3oQAgC88iymSNiWE3VPPdTPg0e5TBPTZJsmykihOfkxa_zh"/>
+</div>
+</div>
+</header>
+<div class="flex min-h-screen pt-16">
+<!-- Sidebar Drawer -->
+<aside id="sidebar" class="hidden md:flex flex-col h-[calc(100vh-64px)] w-64 fixed left-0 top-16 z-40 bg-[#f3f4f5] dark:bg-slate-950 py-4 tonal-shift">
+<nav class="flex-1 mt-4">
+<a class="flex items-center gap-3 text-slate-600 hover:bg-slate-200/50 rounded-r-full my-1 mx-2 px-4 py-3 transition-all" href="index.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-medium text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 bg-gradient-to-r from-[#003e7a] to-[#0055a4] text-white rounded-r-full my-1 mx-2 px-4 py-3 shadow-md" href="enseignants.html">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-medium text-sm">Enseignants</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 hover:bg-slate-200/50 rounded-r-full my-1 mx-2 px-4 py-3 transition-all" href="cours.html">
+<span class="material-symbols-outlined">book</span>
+<span class="font-medium text-sm">Cours</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 hover:bg-slate-200/50 rounded-r-full my-1 mx-2 px-4 py-3 transition-all" href="activités.html">
+<span class="material-symbols-outlined">event_note</span>
+<span class="font-medium text-sm">Activités</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 hover:bg-slate-200/50 rounded-r-full my-1 mx-2 px-4 py-3 transition-all" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="font-medium text-sm">Statistiques</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 hover:bg-slate-200/50 rounded-r-full my-1 mx-2 px-4 py-3 transition-all" href="profil.html">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="font-medium text-sm">Profil</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 p-4 md:p-8 pt-16">
+<div class="max-w-7xl mx-auto">
+<!-- Page Header with Progress Ribbon -->
+<div class="relative overflow-hidden mb-10 p-1 bg-surface-container-low rounded-xl">
+<div class="h-1 w-full absolute top-0 left-0 bg-gradient-to-r from-secondary to-secondary-container"></div>
+<div class="px-6 py-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div>
+<span class="text-xs font-bold text-primary tracking-widest uppercase mb-1 block">Gestion Académique</span>
+<h1 class="text-3xl md:text-4xl font-headline font-bold text-on-surface">Liste des Enseignants</h1>
+<p class="text-on-surface-variant mt-2 text-sm max-w-lg">Gérez le corps professoral, mettez à jour les grades et supervisez les départements académiques de l'UVCI.</p>
+</div>
+<button class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-br from-primary to-primary-container text-white rounded-md shadow-lg shadow-primary/20 hover:opacity-90 active:scale-95 transition-all font-semibold text-sm">
+<span class="material-symbols-outlined text-lg">person_add</span>
+                            Ajouter Enseignant
+                        </button>
+</div>
+</div>
+<!-- Stats Bento-ish Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+<div class="bg-surface-container-lowest p-6 rounded-xl relative overflow-hidden group">
+<div class="absolute bottom-0 left-0 h-1 w-full bg-secondary_container/20 group-hover:bg-secondary_container transition-all"></div>
+<span class="text-xs font-bold text-primary uppercase block mb-2">Total</span>
+<div class="text-3xl font-headline font-bold">142</div>
+<div class="flex items-center gap-1 text-emerald-600 text-xs mt-2">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+<span>+4 ce mois</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl relative overflow-hidden group">
+<div class="absolute bottom-0 left-0 h-1 w-full bg-primary/10 group-hover:bg-primary transition-all"></div>
+<span class="text-xs font-bold text-primary uppercase block mb-2">Permanents</span>
+<div class="text-3xl font-headline font-bold">85</div>
+<span class="text-slate-400 text-xs mt-2 block">60% de l'effectif</span>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl relative overflow-hidden group">
+<div class="absolute bottom-0 left-0 h-1 w-full bg-primary/10 group-hover:bg-primary transition-all"></div>
+<span class="text-xs font-bold text-primary uppercase block mb-2">Vacataires</span>
+<div class="text-3xl font-headline font-bold">57</div>
+<span class="text-slate-400 text-xs mt-2 block">40% de l'effectif</span>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl relative overflow-hidden group">
+<div class="absolute bottom-0 left-0 h-1 w-full bg-error/10 group-hover:bg-error transition-all"></div>
+<span class="text-xs font-bold text-primary uppercase block mb-2">En Attente</span>
+<div class="text-3xl font-headline font-bold">03</div>
+<span class="text-slate-400 text-xs mt-2 block">Profils incomplets</span>
+</div>
+</div>
+<!-- Filters & Search -->
+<div class="bg-surface-container-lowest rounded-xl p-4 mb-2 flex flex-wrap items-center gap-4">
+<div class="relative flex-1 min-w-[240px]">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full bg-surface-container-highest border-none rounded-md pl-10 py-2.5 text-sm focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all" placeholder="Rechercher un enseignant..." type="text"/>
+</div>
+<div class="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0">
+<select class="bg-surface-container-highest border-none rounded-md py-2.5 text-sm text-on-surface-variant focus:ring-primary/20">
+<option>Tous les Départements</option>
+<option>Informatique &amp; Digital</option>
+<option>Ressources Humaines</option>
+<option>Communication</option>
+</select>
+<select class="bg-surface-container-highest border-none rounded-md py-2.5 text-sm text-on-surface-variant focus:ring-primary/20">
+<option>Tous les Grades</option>
+<option>Professeur</option>
+<option>Maître de Conférences</option>
+<option>Assistant</option>
+</select>
+</div>
+</div>
+<!-- Teacher Table Section -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full border-collapse text-left">
+<thead class="bg-surface-container-high">
+<tr>
+<th class="px-6 py-4 text-[10px] font-bold text-primary uppercase tracking-widest">Enseignant</th>
+<th class="px-6 py-4 text-[10px] font-bold text-primary uppercase tracking-widest">Grade / Statut</th>
+<th class="px-6 py-4 text-[10px] font-bold text-primary uppercase tracking-widest">Département</th>
+<th class="px-6 py-4 text-[10px] font-bold text-primary uppercase tracking-widest">Email / Contact</th>
+<th class="px-6 py-4 text-[10px] font-bold text-primary uppercase tracking-widest text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-50">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-lg bg-primary-fixed text-primary flex items-center justify-center font-bold">KA</div>
+<div>
+<div class="text-sm font-semibold text-on-surface">Koffi Armand</div>
+<div class="text-xs text-slate-500">ID: UVCI-2024-001</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col gap-1">
+<span class="text-sm font-medium">Professeur Titulaire</span>
+<span class="inline-flex items-center w-fit px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-700">PERMANENT</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="text-sm text-on-surface-variant">Informatique &amp; Sciences Numériques</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-sm text-on-surface">armand.koffi@uvci.edu.ci</span>
+<span class="text-xs text-slate-400">+225 07 00 00 00 01</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 hover:bg-white rounded-lg transition-colors group">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary text-xl">edit</span>
+</button>
+<button class="p-2 hover:bg-white rounded-lg transition-colors group">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-error text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="bg-surface/30 hover:bg-slate-50/80 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-lg bg-secondary-fixed text-on-secondary-container flex items-center justify-center font-bold">BM</div>
+<div>
+<div class="text-sm font-semibold text-on-surface">Bamba Mariam</div>
+<div class="text-xs text-slate-500">ID: UVCI-2024-042</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col gap-1">
+<span class="text-sm font-medium">Maître de Conférences</span>
+<span class="inline-flex items-center w-fit px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-700">VACATAIRE</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="text-sm text-on-surface-variant">Communication &amp; Marketing</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-sm text-on-surface">mariam.bamba@uvci.edu.ci</span>
+<span class="text-xs text-slate-400">+225 05 11 22 33 44</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 hover:bg-white rounded-lg transition-colors group">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary text-xl">edit</span>
+</button>
+<button class="p-2 hover:bg-white rounded-lg transition-colors group">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-error text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center font-bold">DS</div>
+<div>
+<div class="text-sm font-semibold text-on-surface">Diallo Souleymane</div>
+<div class="text-xs text-slate-500">ID: UVCI-2024-015</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col gap-1">
+<span class="text-sm font-medium">Maître-Assistant</span>
+<span class="inline-flex items-center w-fit px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-700">PERMANENT</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="text-sm text-on-surface-variant">Ressources Humaines</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-sm text-on-surface">souleymane.diallo@uvci.edu.ci</span>
+<span class="text-xs text-slate-400">+225 01 44 55 66 77</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 hover:bg-white rounded-lg transition-colors group">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary text-xl">edit</span>
+</button>
+<button class="p-2 hover:bg-white rounded-lg transition-colors group">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-error text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 bg-surface-container flex items-center justify-between border-t border-outline-variant/10">
+<span class="text-xs text-slate-500 font-medium">Affichage de 1-3 sur 142 enseignants</span>
+<div class="flex gap-2">
+<button class="p-2 bg-white rounded-md border border-outline-variant/20 hover:bg-slate-50 disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="p-2 bg-white rounded-md border border-outline-variant/20 hover:bg-slate-50">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Add Teacher Modal (Overlay Mockup) -->
+<!-- Hidden by default in real app, shown here as reference -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-on-surface/40 backdrop-blur-sm hidden">
+<div class="bg-surface-container-lowest w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[795px]">
+<div class="px-8 py-6 bg-white border-b border-outline-variant/10 flex items-center justify-between">
+<div>
+<h2 class="text-xl font-bold text-primary font-headline">Ajouter un Enseignant</h2>
+<p class="text-xs text-slate-500">Remplissez les informations pour le nouveau profil académique</p>
+</div>
+<button class="p-2 hover:bg-slate-100 rounded-full transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-8 custom-scrollbar">
+<form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-1.5">
+<label class="text-[10px] font-bold text-slate-500 uppercase px-1">Nom</label>
+<input class="bg-surface-container-highest border-none rounded-md px-4 py-3 text-sm focus:ring-0 focus:border-primary border-b-2 border-transparent transition-all" placeholder="Ex: Koffi" type="text"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-[10px] font-bold text-slate-500 uppercase px-1">Prénom</label>
+<input class="bg-surface-container-highest border-none rounded-md px-4 py-3 text-sm focus:ring-0 focus:border-primary border-b-2 border-transparent transition-all" placeholder="Ex: Armand" type="text"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-[10px] font-bold text-slate-500 uppercase px-1">Grade</label>
+<select class="bg-surface-container-highest border-none rounded-md px-4 py-3 text-sm focus:ring-0 focus:border-primary border-b-2 border-transparent transition-all">
+<option>Professeur Titulaire</option>
+<option>Maître de Conférences</option>
+<option>Maître-Assistant</option>
+<option>Assistant</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-[10px] font-bold text-slate-500 uppercase px-1">Statut</label>
+<select class="bg-surface-container-highest border-none rounded-md px-4 py-3 text-sm focus:ring-0 focus:border-primary border-b-2 border-transparent transition-all">
+<option>Permanent</option>
+<option>Vacataire</option>
+</select>
+</div>
+<div class="md:col-span-2 flex flex-col gap-1.5">
+<label class="text-[10px] font-bold text-slate-500 uppercase px-1">Département</label>
+<select class="bg-surface-container-highest border-none rounded-md px-4 py-3 text-sm focus:ring-0 focus:border-primary border-b-2 border-transparent transition-all">
+<option>Informatique &amp; Sciences Numériques</option>
+<option>Ressources Humaines &amp; Management</option>
+<option>Communication &amp; Marketing Digital</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-[10px] font-bold text-slate-500 uppercase px-1">Email Professionnel</label>
+<input class="bg-surface-container-highest border-none rounded-md px-4 py-3 text-sm focus:ring-0 focus:border-primary border-b-2 border-transparent transition-all" placeholder="nom.prenom@uvci.edu.ci" type="email"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-[10px] font-bold text-slate-500 uppercase px-1">Téléphone</label>
+<input class="bg-surface-container-highest border-none rounded-md px-4 py-3 text-sm focus:ring-0 focus:border-primary border-b-2 border-transparent transition-all" placeholder="+225 -- -- -- -- --" type="tel"/>
+</div>
+</form>
+</div>
+<div class="px-8 py-6 bg-slate-50 border-t border-outline-variant/10 flex items-center justify-end gap-4">
+<button class="px-6 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-200/50 rounded-md transition-colors">Annuler</button>
+<button class="px-8 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-primary to-primary-container rounded-md shadow-md hover:opacity-90 active:scale-95 transition-all">Enregistrer</button>
+</div>
+</div>
+</div>
+<!-- Mobile Nav Bar (Visible on mobile only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-white shadow-[0_-4px_12px_rgba(0,0,0,0.05)] h-16 flex items-center justify-around px-4 z-50">
+<a class="flex flex-col items-center justify-center gap-1 text-slate-400" href="index.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-primary" href="enseignants.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">groups</span>
+<span class="text-[10px] font-bold">Enseignants</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-slate-400" href="cours.html">
+<span class="material-symbols-outlined">book</span>
+<span class="text-[10px] font-medium">Cours</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-slate-400" href="profil.html">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="text-[10px] font-medium">Profil</span>
+</a>
+</nav>
+<script>
+document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+    document.getElementById('sidebar').classList.toggle('mobile-open');
+});
+</script>
+</body></html>

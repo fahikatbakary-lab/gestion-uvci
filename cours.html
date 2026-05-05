@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GEST-UVCI | Gestion des Cours</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#e1e3e4",
+                    "on-primary-fixed": "#001b3c",
+                    "background": "#f8f9fa",
+                    "error-container": "#ffdad6",
+                    "primary": "#003e7a",
+                    "surface-container-high": "#e7e8e9",
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-highest": "#e1e3e4",
+                    "primary-container": "#0055a4",
+                    "secondary": "#904d00",
+                    "secondary-fixed-dim": "#ffb77d",
+                    "inverse-primary": "#a8c8ff",
+                    "on-tertiary": "#ffffff",
+                    "inverse-on-surface": "#f0f1f2",
+                    "surface-dim": "#d9dadb",
+                    "on-tertiary-container": "#8ed3ff",
+                    "on-surface-variant": "#424751",
+                    "on-error": "#ffffff",
+                    "on-surface": "#191c1d",
+                    "error": "#ba1a1a",
+                    "surface-container": "#edeeef",
+                    "on-primary-container": "#afccff",
+                    "surface": "#f8f9fa",
+                    "tertiary-fixed": "#c6e7ff",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#004c6b",
+                    "outline-variant": "#c2c6d3",
+                    "inverse-surface": "#2e3132",
+                    "tertiary": "#00435f",
+                    "on-primary-fixed-variant": "#004689",
+                    "on-background": "#191c1d",
+                    "on-tertiary-fixed": "#001e2d",
+                    "surface-tint": "#175ead",
+                    "surface-container-low": "#f3f4f5",
+                    "primary-fixed-dim": "#a8c8ff",
+                    "on-secondary-fixed-variant": "#6e3900",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#f8f9fa",
+                    "secondary-fixed": "#ffdcc3",
+                    "tertiary-container": "#005c80",
+                    "primary-fixed": "#d5e3ff",
+                    "outline": "#727783",
+                    "tertiary-fixed-dim": "#82cfff",
+                    "on-secondary-fixed": "#2f1500",
+                    "secondary-container": "#fd8b00",
+                    "on-secondary-container": "#603100"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .headline { font-family: 'Manrope', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+        .primary-gradient {
+            background: linear-gradient(135deg, #003e7a 0%, #0055a4 100%);
+        }
+        .secondary-ribbon {
+            background: linear-gradient(to right, #904d00, #fd8b00);
+        }
+        .mobile-open { display: flex !important; z-index: 60 !important; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-sm dark:shadow-none h-16 flex items-center justify-between px-6">
+<div class="flex items-center gap-4">
+<button id="mobile-menu-btn" class="md:hidden p-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[#003e7a] dark:text-blue-400">menu</span>
+</button>
+<span class="text-[#003e7a] dark:text-blue-400 font-['Manrope'] font-bold text-lg tracking-tight uppercase">GEST-UVCI</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-500 hover:bg-slate-50 p-2 rounded-full transition-colors cursor-pointer">notifications</span>
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold text-xs">AD</div>
+</div>
+</header>
+<!-- Side Navigation (Desktop) -->
+<aside id="sidebar" class="hidden md:flex flex-col h-[calc(100vh-64px)] w-64 fixed left-0 top-16 z-40 bg-[#f3f4f5] dark:bg-slate-950 py-4 pt-4">
+<div class="px-6 mb-8 flex flex-col items-start">
+
+<nav class="flex flex-col flex-grow">
+<a class="text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800 rounded-r-full my-1 mx-2 px-4 py-3 transition-all cursor-pointer flex items-center gap-3" href="index.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-medium text-sm">Dashboard</span>
+</a>
+<a class="text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800 rounded-r-full my-1 mx-2 px-4 py-3 transition-all cursor-pointer flex items-center gap-3" href="enseignants.html">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-medium text-sm">Enseignants</span>
+</a>
+<a class="bg-gradient-to-r from-[#003e7a] to-[#0055a4] text-white rounded-r-full my-1 mx-2 px-4 py-3 shadow-md cursor-pointer flex items-center gap-3" href="cours.html">
+<span class="material-symbols-outlined" data-icon="book" style="font-variation-settings: 'FILL' 1;">book</span>
+<span class="font-medium text-sm">Cours</span>
+</a>
+<a class="text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800 rounded-r-full my-1 mx-2 px-4 py-3 transition-all cursor-pointer flex items-center gap-3" href="activités.html">
+<span class="material-symbols-outlined" data-icon="event_note">event_note</span>
+<span class="font-medium text-sm">Activités</span>
+</a>
+<a class="text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800 rounded-r-full my-1 mx-2 px-4 py-3 transition-all cursor-pointer flex items-center gap-3" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span class="font-medium text-sm">Statistiques</span>
+</a>
+<a class="text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800 rounded-r-full my-1 mx-2 px-4 py-3 transition-all cursor-pointer flex items-center gap-3" href="profil.html">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="font-medium text-sm">Profil</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content -->
+<main class="md:ml-64 pt-16 pb-12 px-6 md:px-10">
+<!-- Progress Ribbon -->
+<div class="fixed top-16 left-0 md:left-64 right-0 h-1 secondary-ribbon z-40"></div>
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+<div>
+<span class="text-primary font-['Inter'] text-[0.75rem] font-medium uppercase tracking-widest block mb-2">Gestion Académique</span>
+<h1 class="text-[2.25rem] leading-tight font-bold font-['Manrope'] text-on-surface">Catalogue des Cours</h1>
+<p class="text-on-surface-variant max-w-xl mt-2 font-['Inter'] text-sm">Organisez et gérez l'ensemble des modules d'enseignement par filière et niveau d'étude.</p>
+</div>
+<button class="primary-gradient text-white px-6 py-3 rounded-md shadow-lg flex items-center gap-2 active:scale-95 transition-all font-semibold text-sm">
+<span class="material-symbols-outlined text-lg">add_circle</span>
+                Ajouter un Cours
+            </button>
+</div>
+<!-- Dashboard-style Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Form Card (Floating feel) -->
+<section class="lg:col-span-4 flex flex-col gap-6">
+<div class="bg-white rounded-xl p-8 shadow-[0_20px_40px_rgba(25,28,29,0.05)] sticky top-28">
+<div class="border-l-4 border-secondary-container pl-4 mb-6">
+<h2 class="text-lg font-semibold font-['Manrope']">Nouveau Module</h2>
+<p class="text-xs text-on-surface-variant">Remplissez les détails du cours</p>
+</div>
+<form class="space-y-5">
+<div class="space-y-1.5">
+<label class="text-[0.75rem] font-semibold text-primary uppercase font-['Inter']">Intitulé du Cours</label>
+<input class="w-full bg-surface-container-highest border-none rounded-md px-4 py-3 focus:bg-white focus:ring-0 focus:border-b-2 focus:border-primary transition-all text-sm outline-none" placeholder="ex: Algorithmique Avancée" type="text"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-[0.75rem] font-semibold text-primary uppercase font-['Inter']">Filière</label>
+<select class="w-full bg-surface-container-highest border-none rounded-md px-4 py-3 focus:bg-white focus:ring-0 focus:border-b-2 focus:border-primary transition-all text-sm outline-none appearance-none">
+<option>Informatique et Sciences du Numérique</option>
+<option>Réseaux et Télécommunications</option>
+<option>Multimédia et Arts Numériques</option>
+</select>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<label class="text-[0.75rem] font-semibold text-primary uppercase font-['Inter']">Niveau</label>
+<select class="w-full bg-surface-container-highest border-none rounded-md px-4 py-3 focus:bg-white focus:ring-0 focus:border-b-2 focus:border-primary transition-all text-sm outline-none appearance-none">
+<option>L1</option>
+<option>L2</option>
+<option>L3</option>
+<option>M1</option>
+<option>M2</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="text-[0.75rem] font-semibold text-primary uppercase font-['Inter']">Semestre</label>
+<select class="w-full bg-surface-container-highest border-none rounded-md px-4 py-3 focus:bg-white focus:ring-0 focus:border-b-2 focus:border-primary transition-all text-sm outline-none appearance-none">
+<option>S1</option>
+<option>S2</option>
+</select>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-[0.75rem] font-semibold text-primary uppercase font-['Inter']">Nombre d’heures</label>
+<div class="relative">
+<input class="w-full bg-surface-container-highest border-none rounded-md px-4 py-3 focus:bg-white focus:ring-0 focus:border-b-2 focus:border-primary transition-all text-sm outline-none" placeholder="45" type="number"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-on-surface-variant">HRS</span>
+</div>
+</div>
+<button class="w-full bg-primary text-white py-4 rounded-md font-bold text-sm tracking-wide shadow-md hover:bg-primary-container transition-colors mt-4" type="submit">
+                            ENREGISTRER LE COURS
+                        </button>
+</form>
+</div>
+<!-- Quick Stats Mini Card -->
+<div class="bg-surface-container-low p-6 rounded-xl border-l-4 border-primary">
+<p class="text-xs font-bold text-primary uppercase mb-1">Capacité Totale</p>
+<p class="text-2xl font-bold font-['Manrope']">1,240 <span class="text-sm font-normal text-on-surface-variant">Heures / Sem</span></p>
+</div>
+</section>
+<!-- Course Table Section -->
+<section class="lg:col-span-8">
+<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+<!-- Filters/Search Area -->
+<div class="p-6 bg-surface-container-low flex flex-col md:flex-row gap-4 items-center justify-between">
+<div class="relative w-full md:w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-xl">search</span>
+<input class="w-full bg-white border-none rounded-lg pl-10 pr-4 py-2.5 text-sm focus:ring-2 focus:ring-primary/20 outline-none" placeholder="Rechercher un intitulé ou une filière..." type="text"/>
+</div>
+<div class="flex items-center gap-3 self-end md:self-auto">
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white text-xs font-bold border border-outline-variant/10 text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm">filter_list</span> Filtrer
+                            </button>
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white text-xs font-bold border border-outline-variant/10 text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm">download</span> Exporter
+                            </button>
+</div>
+</div>
+<!-- Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high text-primary uppercase text-[0.7rem] font-bold tracking-widest">
+<th class="px-6 py-4">Intitulé</th>
+<th class="px-6 py-4">Filière</th>
+<th class="px-6 py-4 text-center">Niveau</th>
+<th class="px-6 py-4 text-center">Semestre</th>
+<th class="px-6 py-4 text-right">Heures</th>
+<th class="px-6 py-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-6">
+<div class="flex flex-col">
+<span class="font-semibold text-sm text-on-surface">Base de Données Relationnelles</span>
+<span class="text-[0.65rem] text-primary/70 font-bold uppercase mt-0.5">CODE: INF-201</span>
+</div>
+</td>
+<td class="px-6 py-6 text-sm text-on-surface-variant">Informatique &amp; Numérique</td>
+<td class="px-6 py-6 text-center"><span class="bg-primary-fixed text-on-primary-fixed px-2.5 py-1 rounded text-[0.7rem] font-bold">L2</span></td>
+<td class="px-6 py-6 text-center text-sm font-medium">S1</td>
+<td class="px-6 py-6 text-right font-bold text-primary">60h</td>
+<td class="px-6 py-6 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors text-on-surface-variant"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="p-2 hover:bg-error-container hover:text-error rounded-full transition-colors text-on-surface-variant"><span class="material-symbols-outlined text-lg">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="bg-surface-container-lowest hover:bg-surface-container transition-colors">
+<td class="px-6 py-6">
+<div class="flex flex-col">
+<span class="font-semibold text-sm text-on-surface">Développement Web Fullstack</span>
+<span class="text-[0.65rem] text-primary/70 font-bold uppercase mt-0.5">CODE: WEB-305</span>
+</div>
+</td>
+<td class="px-6 py-6 text-sm text-on-surface-variant">Informatique &amp; Numérique</td>
+<td class="px-6 py-6 text-center"><span class="bg-primary-fixed text-on-primary-fixed px-2.5 py-1 rounded text-[0.7rem] font-bold">L3</span></td>
+<td class="px-6 py-6 text-center text-sm font-medium">S2</td>
+<td class="px-6 py-6 text-right font-bold text-primary">75h</td>
+<td class="px-6 py-6 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors text-on-surface-variant"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="p-2 hover:bg-error-container hover:text-error rounded-full transition-colors text-on-surface-variant"><span class="material-symbols-outlined text-lg">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-6">
+<div class="flex flex-col">
+<span class="font-semibold text-sm text-on-surface">Intelligence Artificielle</span>
+<span class="text-[0.65rem] text-primary/70 font-bold uppercase mt-0.5">CODE: AI-401</span>
+</div>
+</td>
+<td class="px-6 py-6 text-sm text-on-surface-variant">Multimédia</td>
+<td class="px-6 py-6 text-center"><span class="bg-primary-fixed text-on-primary-fixed px-2.5 py-1 rounded text-[0.7rem] font-bold">M1</span></td>
+<td class="px-6 py-6 text-center text-sm font-medium">S1</td>
+<td class="px-6 py-6 text-right font-bold text-primary">45h</td>
+<td class="px-6 py-6 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors text-on-surface-variant"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="p-2 hover:bg-error-container hover:text-error rounded-full transition-colors text-on-surface-variant"><span class="material-symbols-outlined text-lg">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="bg-surface-container-lowest hover:bg-surface-container transition-colors">
+<td class="px-6 py-6">
+<div class="flex flex-col">
+<span class="font-semibold text-sm text-on-surface">Sécurité des Réseaux</span>
+<span class="text-[0.65rem] text-primary/70 font-bold uppercase mt-0.5">CODE: NET-204</span>
+</div>
+</td>
+<td class="px-6 py-6 text-sm text-on-surface-variant">Réseaux &amp; Télécoms</td>
+<td class="px-6 py-6 text-center"><span class="bg-primary-fixed text-on-primary-fixed px-2.5 py-1 rounded text-[0.7rem] font-bold">L2</span></td>
+<td class="px-6 py-6 text-center text-sm font-medium">S2</td>
+<td class="px-6 py-6 text-right font-bold text-primary">50h</td>
+<td class="px-6 py-6 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors text-on-surface-variant"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="p-2 hover:bg-error-container hover:text-error rounded-full transition-colors text-on-surface-variant"><span class="material-symbols-outlined text-lg">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-6 bg-surface-container-low flex items-center justify-between">
+<span class="text-xs text-on-surface-variant">Affichage de 1-4 sur 28 cours</span>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-white transition-colors"><span class="material-symbols-outlined text-lg">chevron_left</span></button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary text-white text-xs font-bold">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-white text-xs font-bold transition-colors">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-white text-xs font-bold transition-colors">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-white transition-colors"><span class="material-symbols-outlined text-lg">chevron_right</span></button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Bottom Nav for Mobile -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 h-16 glass-panel border-t-0 shadow-[0_-4px_10px_rgba(0,0,0,0.05)] flex items-center justify-around z-50">
+<a class="flex flex-col items-center text-slate-500" href="index.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[0.6rem] font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center text-primary" href="cours.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">book</span>
+<span class="text-[0.6rem] font-bold">Cours</span>
+</a>
+<a class="flex flex-col items-center text-slate-500" href="enseignants.html">
+<span class="material-symbols-outlined">groups</span>
+<span class="text-[0.6rem] font-medium">Profs</span>
+</a>
+<a class="flex flex-col items-center text-slate-500" href="profil.html">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="text-[0.6rem] font-medium">Profil</span>
+</a>
+</nav>
+<!-- Floating Action Button (FAB) Suppression: Suppressed as per context "Details/Admin" rules if not on Dashboard, but kept for "Add" focus -->
+<script>
+document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+    document.getElementById('sidebar').classList.toggle('mobile-open');
+});
+</script>
+</body></html>

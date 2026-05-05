@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Espace Enseignant - GEST-UVCI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e1e3e4",
+                        "on-primary-fixed": "#001b3c",
+                        "background": "#f8f9fa",
+                        "error-container": "#ffdad6",
+                        "primary": "#003e7a",
+                        "surface-container-high": "#e7e8e9",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#e1e3e4",
+                        "primary-container": "#0055a4",
+                        "secondary": "#904d00",
+                        "secondary-fixed-dim": "#ffb77d",
+                        "inverse-primary": "#a8c8ff",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-dim": "#d9dadb",
+                        "on-tertiary-container": "#8ed3ff",
+                        "on-surface-variant": "#424751",
+                        "on-error": "#ffffff",
+                        "on-surface": "#191c1d",
+                        "error": "#ba1a1a",
+                        "surface-container": "#edeeef",
+                        "on-primary-container": "#afccff",
+                        "surface": "#f8f9fa",
+                        "tertiary-fixed": "#c6e7ff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#004c6b",
+                        "outline-variant": "#c2c6d3",
+                        "inverse-surface": "#2e3132",
+                        "tertiary": "#00435f",
+                        "on-primary-fixed-variant": "#004689",
+                        "on-background": "#191c1d",
+                        "on-tertiary-fixed": "#001e2d",
+                        "surface-tint": "#175ead",
+                        "surface-container-low": "#f3f4f5",
+                        "primary-fixed-dim": "#a8c8ff",
+                        "on-secondary-fixed-variant": "#6e3900",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "secondary-fixed": "#ffdcc3",
+                        "tertiary-container": "#005c80",
+                        "primary-fixed": "#d5e3ff",
+                        "outline": "#727783",
+                        "tertiary-fixed-dim": "#82cfff",
+                        "on-secondary-fixed": "#2f1500",
+                        "secondary-container": "#fd8b00",
+                        "on-secondary-container": "#603100"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .headline { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+        .mobile-open { display: flex !important; z-index: 60 !important; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-sm dark:shadow-none h-16 flex items-center justify-between px-6">
+<div class="flex items-center gap-4">
+<button id="mobile-menu-btn" class="md:hidden p-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[#003e7a] dark:text-blue-400" data-icon="menu">menu</span>
+</button>
+<h1 class="text-[#003e7a] dark:text-blue-400 font-['Manrope'] font-bold text-lg tracking-tight uppercase">GEST-UVCI</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-500 hover:bg-slate-50 p-2 rounded-full transition-colors" data-icon="notifications">notifications</span>
+<div class="h-8 w-8 rounded-full bg-primary-container overflow-hidden">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="Close-up professional portrait of a male professor in a scholarly academic setting with soft library lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8iiPjyQOGob_RoWgDd9NNMjT1v57n-1juVRkrPf7IHwkEzbWg1vaDCIDeaP6vz_kLa7vp7WtH6xlZjBH40bodC1frJl7EBFmZE_x8QTbd-DP6YCXtoNPiHlmapKAKHjegvfXXpcjwLldf3eXMJl42IjjxdIpjaA6KtTIXARmNHijMdxC0FLRhKkXXlK8ZfoWrI6mI45EBt4DbCDAv8lKCB8Ynss3fG5WR0SrA79Hb-cWb0LIbJm60r8fIWWr2wPc_0l0PqVBHGtFN"/>
+</div>
+</div>
+</header>
+<!-- Side Navigation Drawer (Hidden on Mobile) -->
+<aside id="sidebar" class="hidden md:flex flex-col h-[calc(100vh-64px)] w-64 fixed left-0 top-16 z-40 bg-[#f3f4f5] dark:bg-slate-950 py-4">
+<div class="px-6 py-8 flex flex-col gap-1 items-start"> </div>
+<nav class="flex-1">
+<a class="text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800 rounded-r-full my-1 mx-2 px-4 py-3 transition-all cursor-pointer active:opacity-80 flex items-center gap-3" href="index.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-['Inter'] font-medium text-sm">Dashboard</span>
+</a>
+<a class="text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800 rounded-r-full my-1 mx-2 px-4 py-3 transition-all cursor-pointer active:opacity-80 flex items-center gap-3" href="enseignants.html">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-['Inter'] font-medium text-sm">Enseignants</span>
+</a>
+<a class="text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800 rounded-r-full my-1 mx-2 px-4 py-3 transition-all cursor-pointer active:opacity-80 flex items-center gap-3" href="cours.html">
+<span class="material-symbols-outlined" data-icon="book">book</span>
+<span class="font-['Inter'] font-medium text-sm">Cours</span>
+</a>
+<a class="text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800 rounded-r-full my-1 mx-2 px-4 py-3 transition-all cursor-pointer active:opacity-80 flex items-center gap-3" href="activités.html">
+<span class="material-symbols-outlined" data-icon="event_note">event_note</span>
+<span class="font-['Inter'] font-medium text-sm">Activités</span>
+</a>
+<a class="bg-gradient-to-r from-[#003e7a] to-[#0055a4] text-white rounded-r-full my-1 mx-2 px-4 py-3 shadow-md transition-all cursor-pointer active:opacity-80 flex items-center gap-3" href="profil.html">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="font-['Inter'] font-medium text-sm">Profil</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="md:ml-64 pt-16 min-h-screen">
+<div class="max-w-7xl mx-auto p-4 md:p-8">
+<!-- Hero Header Section -->
+<section class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h2 class="text-display-sm text-on-surface font-headline font-bold text-4xl mb-2">Mon Espace Académique</h2>
+<p class="text-body-md text-on-surface-variant max-w-lg">Gérez vos charges horaires, vos interventions et exportations administratives pour le semestre en cours.</p>
+</div>
+<div class="flex flex-wrap gap-3">
+<button class="bg-gradient-to-r from-primary to-primary-container text-on-primary px-6 py-2.5 rounded-md flex items-center gap-2 font-medium shadow-md hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="picture_as_pdf">picture_as_pdf</span>
+                        Télécharger PDF
+                    </button>
+<button class="bg-secondary text-on-secondary px-6 py-2.5 rounded-md flex items-center gap-2 font-medium shadow-md hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="description">description</span>
+                        Exporter vers Excel
+                    </button>
+</div>
+</section>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Profile Identity Card -->
+<div class="md:col-span-4 lg:col-span-3 flex flex-col gap-6">
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-full bg-secondary"></div>
+<div class="flex flex-col items-center text-center">
+<div class="w-24 h-24 rounded-full border-4 border-surface-container mb-4 overflow-hidden shadow-inner group-hover:scale-105 transition-transform duration-500">
+<img alt="Professeur Dr. Kouamé" class="w-full h-full object-cover" data-alt="Portrait of a smiling academic professional wearing glasses and a suit in a bright university office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrpMY6IWd6_Qs3UbAEjE1gvpzr-yCDWUjBflakFcfpxWwAaJYVKpKJaWe7BqVT1AOYLU49vPBUnQ_dyu6Cu1o_UM2W-b5L_VebQtd6h0webOTKbaL8xmKF9yBCUSdx6_72-sbp-J1u30_AVHA6Mu83K_Re9I59fJ4UML8BRtOeJwQT8AUX2yzJz6XpUmcXaU-WTBIegXG8A14v5N_CMCRlyJN0oboGQLSSCRZ_Bpj5AI2qU0mQ52xGQ1akIZpKYgVb_LYPhCLd4KDe"/>
+</div>
+<span class="text-[10px] font-bold text-secondary uppercase tracking-widest mb-1">Grade Académique</span>
+<h3 class="text-xl font-bold font-headline text-primary mb-1">Dr. Kouamé Jean-Paul</h3>
+<p class="text-sm text-on-surface-variant mb-4">Maître de Conférences</p>
+<div class="w-full h-[1px] bg-outline-variant/15 my-4"></div>
+<div class="w-full flex flex-col gap-3 text-left">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="mail">mail</span>
+<span class="text-xs text-on-surface-variant truncate">jp.kouame@uvci.edu.ci</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="id_card">id_card</span>
+<span class="text-xs text-on-surface-variant">MAT-2023-889</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="school">school</span>
+<span class="text-xs text-on-surface-variant">UFR Sciences de l'Information</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Hour Summary Stats -->
+<div class="md:col-span-8 lg:col-span-9 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Total Hours Card -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-primary-container"></div>
+<span class="text-xs font-bold text-primary uppercase tracking-tighter">Total Heures Effectuées</span>
+<div class="flex items-baseline gap-2 mt-4">
+<span class="text-5xl font-bold font-headline text-on-surface">142</span>
+<span class="text-sm font-medium text-on-surface-variant">Heures</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-green-600" data-icon="trending_up">trending_up</span>
+                            +12h par rapport au mois dernier
+                        </p>
+</div>
+<!-- Complementary Hours -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-secondary to-secondary-container"></div>
+<span class="text-xs font-bold text-secondary uppercase tracking-tighter">Heures Complémentaires</span>
+<div class="flex items-baseline gap-2 mt-4">
+<span class="text-5xl font-bold font-headline text-on-surface">38</span>
+<span class="text-sm font-medium text-on-surface-variant">H.C.</span>
+</div>
+<div class="mt-4 w-full bg-surface-container rounded-full h-1.5">
+<div class="bg-secondary h-1.5 rounded-full" style="width: 65%"></div>
+</div>
+<p class="text-[10px] text-on-surface-variant mt-2">65% du quota maximum atteint</p>
+</div>
+<!-- Performance Index (Glassmorphism inspired) -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm relative overflow-hidden border border-white/20">
+<div class="absolute top-0 left-0 w-full h-1 bg-tertiary"></div>
+<span class="text-xs font-bold text-tertiary uppercase tracking-tighter">Engagement Semestriel</span>
+<div class="flex items-baseline gap-2 mt-4">
+<span class="text-5xl font-bold font-headline text-on-surface">94</span>
+<span class="text-sm font-medium text-on-surface-variant">%</span>
+</div>
+<div class="flex gap-1 mt-4">
+<div class="h-2 w-full rounded-full bg-tertiary"></div>
+<div class="h-2 w-full rounded-full bg-tertiary"></div>
+<div class="h-2 w-full rounded-full bg-tertiary"></div>
+<div class="h-2 w-full rounded-full bg-tertiary/20"></div>
+</div>
+<p class="text-[10px] text-on-surface-variant mt-2">Niveau: Excellent</p>
+</div>
+<!-- List of Activities (Table/List) -->
+<div class="md:col-span-2 lg:col-span-3 bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden mt-2">
+<div class="px-6 py-5 flex items-center justify-between border-b border-outline-variant/15">
+<h4 class="font-headline font-bold text-lg text-primary">Liste des Activités Récentes</h4>
+<div class="flex gap-2">
+<span class="bg-surface-container px-3 py-1 rounded text-xs font-medium text-on-surface-variant cursor-pointer hover:bg-surface-container-high transition-colors">Filtres</span>
+<span class="bg-primary text-on-primary px-3 py-1 rounded text-xs font-medium cursor-pointer hover:opacity-90 transition-opacity">Tout voir</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-high">
+<tr>
+<th class="px-6 py-4 text-[11px] font-bold text-primary uppercase tracking-wider">Date</th>
+<th class="px-6 py-4 text-[11px] font-bold text-primary uppercase tracking-wider">Code Cours</th>
+<th class="px-6 py-4 text-[11px] font-bold text-primary uppercase tracking-wider">Intitulé de l'Activité</th>
+<th class="px-6 py-4 text-[11px] font-bold text-primary uppercase tracking-wider">Type</th>
+<th class="px-6 py-4 text-[11px] font-bold text-primary uppercase tracking-wider">Durée</th>
+<th class="px-6 py-4 text-[11px] font-bold text-primary uppercase tracking-wider">Statut</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-surface-container transition-colors">
+<td class="px-6 py-5 text-sm text-on-surface">12 Oct 2023</td>
+<td class="px-6 py-5 text-sm font-semibold text-primary">DEV402</td>
+<td class="px-6 py-5 text-sm text-on-surface font-medium">Algorithmes Avancés - CM</td>
+<td class="px-6 py-5 text-sm">Cours Magistral</td>
+<td class="px-6 py-5 text-sm font-bold">03:00</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                                Validé
+                                            </span>
+</td>
+</tr>
+<tr class="bg-surface-container-low hover:bg-surface-container transition-colors">
+<td class="px-6 py-5 text-sm text-on-surface">15 Oct 2023</td>
+<td class="px-6 py-5 text-sm font-semibold text-primary">SYS101</td>
+<td class="px-6 py-5 text-sm text-on-surface font-medium">Introduction Linux - TP G1</td>
+<td class="px-6 py-5 text-sm">Travaux Pratiques</td>
+<td class="px-6 py-5 text-sm font-bold">04:00</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                                Validé
+                                            </span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors">
+<td class="px-6 py-5 text-sm text-on-surface">20 Oct 2023</td>
+<td class="px-6 py-5 text-sm font-semibold text-primary">PRO205</td>
+<td class="px-6 py-5 text-sm text-on-surface font-medium">Gestion de Projets IT - TD</td>
+<td class="px-6 py-5 text-sm">Travaux Dirigés</td>
+<td class="px-6 py-5 text-sm font-bold">02:00</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
+                                                En attente
+                                            </span>
+</td>
+</tr>
+<tr class="bg-surface-container-low hover:bg-surface-container transition-colors">
+<td class="px-6 py-5 text-sm text-on-surface">24 Oct 2023</td>
+<td class="px-6 py-5 text-sm font-semibold text-primary">DEV402</td>
+<td class="px-6 py-5 text-sm text-on-surface font-medium">Soutenance de Projet Final</td>
+<td class="px-6 py-5 text-sm">Encadrement</td>
+<td class="px-6 py-5 text-sm font-bold">05:30</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
+                                                En attente
+                                            </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-white/95 backdrop-blur-md border-t border-outline-variant/10 flex justify-around items-center h-16 z-50">
+<a class="flex flex-col items-center gap-1 text-slate-500" href="index.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-medium">Dashboard</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500" href="activités.html">
+<span class="material-symbols-outlined" data-icon="event_note">event_note</span>
+<span class="text-[10px] font-medium">Activités</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="profil.html">
+<span class="material-symbols-outlined" data-icon="account_circle" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+<span class="text-[10px] font-bold">Profil</span>
+</a>
+</nav>
+<!-- Progress Ribbon Accent -->
+<div class="fixed top-16 left-0 w-full h-[2px] z-40 bg-gradient-to-r from-secondary to-secondary-container opacity-60"></div>
+<script>
+document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+    document.getElementById('sidebar').classList.toggle('mobile-open');
+});
+</script>
+</body></html>
